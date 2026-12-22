@@ -195,3 +195,42 @@ $icon: calc($size - 30%);
 	background-color: rgba(0, 226, 189, 0.1);
 	color: rgb(0, 226, 189);
 }
+
+// TABLETS & UP: one compact row -> type, name & times, duration, start, menu
+@include large-screen {
+	.TodaysWorkout {
+		@include flex_row(flex-start, center);
+		gap: 0 1.4rem;
+		min-width: 0;
+		height: auto;
+		padding: 1.2rem 1.4rem;
+
+		// Puts everything in the same row
+		&_top,
+		&_bottom {
+			display: contents;
+		}
+		&_top_title {
+			flex: 1;
+			min-width: 0;
+			align-self: center;
+			overflow-wrap: anywhere;
+		}
+		&_bottom_times {
+			margin: 0;
+			padding: 0;
+			white-space: nowrap;
+		}
+		&_top_more {
+			order: 1; // after the start button
+			display: flex;
+			align-self: center;
+			margin: 0;
+		}
+	}
+	.StartButton {
+		width: 3rem;
+		height: 3rem;
+		cursor: pointer;
+	}
+}

@@ -176,3 +176,103 @@
 		flex: 0 0 100%;
 	}
 }
+
+.ProgressBar {
+	display: none;
+}
+
+// TABLETS & UP: one card with a compact row per habit
+@include large-screen {
+	.DashboardHabits {
+		margin-bottom: 2rem;
+
+		&_list {
+			display: block;
+			padding: 0 1.4rem;
+			overflow: visible;
+			border-radius: 1rem;
+			border: 1px solid var(--cardBorder);
+			background-color: var(--todayStyles);
+		}
+	}
+	.DashboardHabit {
+		width: 100%;
+		min-width: 0;
+		max-width: none;
+		height: auto;
+		min-height: 0;
+		max-height: none;
+		padding: 1.2rem 0;
+		border: none;
+		border-radius: 0;
+		background-color: transparent;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+		gap: 0.6rem 1rem;
+
+		& + & {
+			border-top: 1px solid var(--cardBorder);
+		}
+
+		&_top {
+			grid-column: 1 / -1;
+			height: 2.4rem;
+		}
+		&_main,
+		&_bottom {
+			height: auto;
+		}
+	}
+	.HabitHeader {
+		font-size: 1.5rem;
+
+		&_more {
+			margin: 0 0 0 auto;
+		}
+	}
+	.Total {
+		height: auto;
+		justify-content: flex-start;
+		gap: 0 0.6rem;
+
+		&_logged,
+		&_slash,
+		&_target {
+			font-size: 1.4rem;
+			font-weight: 500;
+		}
+		&_slash,
+		&_target {
+			color: $text3;
+		}
+		&_logged {
+			font-size: 1.8rem;
+			font-weight: 700;
+
+			// NumberCounter sets its own, larger size
+			& > span {
+				font-size: inherit;
+			}
+		}
+	}
+	.QuickLogButton {
+		padding: 0.4rem 1.1rem;
+		cursor: pointer;
+	}
+	.ProgressBar {
+		display: block;
+		grid-column: 1 / -1;
+		height: 0.5rem;
+		border-radius: 0.5rem;
+		background-color: var(--cardBorder);
+		overflow: hidden;
+
+		&_fill {
+			height: 100%;
+			border-radius: 0.5rem;
+			background-color: $accentBlue; // when a habit has no color
+			transition: width 0.3s ease;
+		}
+	}
+}

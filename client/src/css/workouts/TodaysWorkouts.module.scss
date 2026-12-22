@@ -116,3 +116,64 @@
 		margin-left: 2px;
 	}
 }
+
+.Progress {
+	display: none;
+}
+
+@include large-screen {
+	.TodaysWorkouts {
+		position: relative;
+		padding: 0;
+
+		&_heading {
+			min-height: 2.6rem;
+
+			&_title {
+				font-size: 1.8rem;
+			}
+			// Unscheduled workouts are always listed below
+			&_showAll {
+				display: none;
+			}
+		}
+		&_main {
+			padding: 1.2rem 0 0 0;
+			gap: 0.8rem 0;
+		}
+	}
+	.Counts {
+		display: none;
+	}
+	.Progress {
+		display: block;
+
+		// Sits across from the title
+		&_label {
+			position: absolute;
+			top: 0.4rem;
+			right: 0;
+			font-size: 1.4rem;
+			color: $text3;
+
+			& > span {
+				font-weight: 600;
+				color: $text1;
+			}
+		}
+		&_bar {
+			height: 0.6rem;
+			margin-top: 0.8rem;
+			border-radius: 0.6rem;
+			background-color: var(--cardBorder);
+			overflow: hidden;
+
+			&_fill {
+				height: 100%;
+				border-radius: 0.6rem;
+				background-color: $accentGreen;
+				transition: width 0.3s ease;
+			}
+		}
+	}
+}

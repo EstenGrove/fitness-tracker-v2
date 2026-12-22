@@ -134,3 +134,26 @@
 		width: 100%;
 	}
 }
+
+@include large-screen {
+	// Fits all 7 in one row
+	.SelectWorkoutStep_filters {
+		gap: 1rem 1.2rem;
+	}
+	.ActivityItem {
+		cursor: pointer;
+	}
+	.WorkoutOption {
+		height: 4rem;
+		padding: 0.4rem 1rem;
+		cursor: pointer;
+		&:hover {
+			background-color: $foreground;
+		}
+	}
+}
+
+.ConfirmLogStep {
+	width: 100%;
+	padding: 0 1rem;
+}

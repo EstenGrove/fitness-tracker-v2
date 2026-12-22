@@ -155,7 +155,10 @@ const MultiStepModal = ({ steps, onClose, onNext, onPrev, onSave }: Props) => {
 					<use xlinkHref={`${sprite}#icon-clear`}></use>
 				</svg>
 			</div>
-			<div className={styles.MultiStepModal_main}>{currentStep.content}</div>
+			{/* 'key' so each step starts scrolled to the top */}
+			<div key={currentStep.id} className={styles.MultiStepModal_main}>
+				{currentStep.content}
+			</div>
 
 			<div className={styles.MultiStepModal_footer}>
 				{isLastStep ? (

@@ -119,3 +119,17 @@
 		fill: $accentBlue;
 	}
 }
+
+@include large-screen {
+	.RecentWorkouts {
+		height: auto;
+		padding: 1rem 0;
+		overflow-y: visible;
+	}
+	.RecentWorkoutEntry:first-of-type {
+		margin-top: 0;
+	}
+	.RecentHabitEntry {
+		border: 1px solid var(--cardBorder); // same as the cards beside it
+	}
+}

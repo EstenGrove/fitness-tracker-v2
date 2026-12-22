@@ -19,6 +19,7 @@ import { formatDateAsWeekDay, formatDateTime } from "../../utils/utils_dates";
 import { format, formatDistanceToNow, isToday, parse } from "date-fns";
 import { habitIcons } from "../../utils/utils_habits";
 import NoData from "../ui/NoData";
+import CardsSection from "../layout/CardsSection";
 import { getActivityStyles } from "../../utils/utils_activity";
 
 type Props = {
@@ -233,4 +234,25 @@ const RecentHistoryTabs = ({
 	);
 };
 
+// Large screens show both lists at once instead of tabs
+const RecentWorkoutsSection = ({
+	recentWorkouts = [],
+}: Pick<Props, "recentWorkouts">) => {
+	return (
+		<CardsSection title="Recent Workouts">
+			<RecentWorkouts recentWorkouts={sortWorkouts(recentWorkouts, "ASC")} />
+		</CardsSection>
+	);
+};
+const RecentHabitsSection = ({
+	recentHabitLogs = [],
+}: Pick<Props, "recentHabitLogs">) => {
+	return (
+		<CardsSection title="Recent Habits">
+			<RecentHabits recentHabits={sortHabitLogs(recentHabitLogs, "ASC")} />
+		</CardsSection>
+	);
+};
+
+export { RecentWorkoutsSection, RecentHabitsSection };
 export default RecentHistoryTabs;

@@ -1,0 +1,149 @@
+// Only rendered on large screens
+
+@mixin panel() {
+	padding: 1.4rem;
+	border-radius: 1rem;
+	border: 1px solid var(--cardBorder);
+	background-color: var(--todayStyles);
+}
+@mixin focusRing() {
+	&:focus-visible {
+		outline: 2px solid $accentBlue;
+		outline-offset: 2px;
+	}
+}
+
+.Month {
+	@include panel();
+	grid-area: month;
+
+	&_header {
+		@include flex_row(space-between, center);
+		margin-bottom: 0.8rem;
+
+		& h3 {
+			font-size: 1.6rem;
+			font-weight: 600;
+			color: $text1;
+		}
+	}
+	&_days {
+		display: grid;
+		grid-template-columns: repeat(7, minmax(0, 1fr));
+		gap: 0.2rem;
+
+		&_name {
+			padding: 0.4rem 0;
+			font-size: 1.2rem;
+			text-align: center;
+			color: $text3;
+		}
+	}
+}
+
+.MonthButton {
+	@include rowCenter();
+	@include focusRing();
+	width: 3rem;
+	height: 3rem;
+	border: none;
+	border-radius: 50%;
+	background-color: transparent;
+	cursor: pointer;
+
+	&_icon {
+		width: 2.2rem;
+		height: 2.2rem;
+		fill: $text3;
+	}
+	&:hover &_icon {
+		fill: $text1;
+	}
+}
+
+.MonthDay {
+	@include colCenter();
+	@include focusRing();
+	gap: 0.4rem;
+	height: 4.2rem;
+	padding: 0;
+	border: 1px solid transparent;
+	border-radius: 1rem;
+	background-color: transparent;
+	font-family: inherit;
+	font-size: 1.4rem;
+	color: $text1;
+	cursor: pointer;
+
+	&:hover {
+		border-color: var(--cardBorder);
+	}
+	&[aria-current="date"] {
+		color: $accentBlue;
+		font-weight: 700;
+	}
+	&[aria-pressed="true"] {
+		border-color: $accentBlue;
+	}
+
+	&_dots {
+		@include rowCenter();
+		gap: 0.3rem;
+		height: 0.5rem;
+
+		& > i {
+			width: 0.5rem;
+			height: 0.5rem;
+			border-radius: 50%;
+		}
+	}
+}
+
+.DaySchedule {
+	@include panel();
+	grid-area: day;
+	font-size: 1.3rem;
+	color: $text3;
+
+	&_header {
+		@include flex_row(space-between, baseline);
+		gap: 1rem;
+
+		& h3 {
+			font-size: 1.5rem;
+			font-weight: 600;
+			color: $text1;
+		}
+		& > span {
+			white-space: nowrap;
+		}
+	}
+	& > p {
+		margin-top: 1rem;
+	}
+	& > ul {
+		list-style: none;
+	}
+}
+
+.DayWorkout {
+	@include focusRing();
+	display: block;
+	margin-top: 1.2rem;
+	padding: 0.2rem 0 0.2rem 1.2rem;
+	border-left: 4px solid var(--cardBorder);
+	text-decoration: none;
+
+	&_name {
+		font-size: 1.4rem;
+		font-weight: 500;
+		color: $text1;
+	}
+	&_about {
+		font-size: 1.2rem;
+		color: $text3;
+	}
+	&:hover &_name {
+		text-decoration: underline;
+	}
+}

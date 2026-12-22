@@ -238,3 +238,130 @@ $bubbleColor: $text2;
 		margin: 0 auto;
 	}
 }
+
+.AllWorkoutsButton {
+	display: none;
+}
+
+@include large-screen {
+	.WorkoutsPage {
+		max-width: 132rem; // 128rem of content, same as the Dashboard
+		margin: 0 auto;
+
+		&_header {
+			// '!important' since PageHeader's padding is set inline
+			& > :first-child {
+				height: 9rem;
+				padding: 0 2rem !important;
+			}
+			&_buttons {
+				@include flex_row(flex-end, center);
+				gap: 1.2rem;
+			}
+		}
+		&_main {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			align-items: start;
+			gap: 2.4rem;
+			height: auto;
+			padding: 1rem 2rem 3rem 2rem;
+
+			// The calendar is on the page & the rest are in the sidebar
+			&_top {
+				display: none;
+			}
+			&_side {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr);
+				grid-template-areas: "month" "day" "streak";
+				gap: 1.6rem;
+			}
+		}
+	}
+
+	.AllWorkoutsButton {
+		@include rowCenter();
+		gap: 0.6rem;
+		height: 3rem;
+		padding: 0 1.2rem;
+		border-radius: 5rem;
+		border: 1px solid var(--cardBorder);
+		background-color: transparent;
+		font-family: inherit;
+		font-size: 1.4rem;
+		white-space: nowrap;
+		color: $text3;
+		cursor: pointer;
+
+		&:hover {
+			color: $text1;
+		}
+		&_icon {
+			width: 1.6rem;
+			height: 1.6rem;
+			fill: currentColor;
+		}
+	}
+	.ActionButton {
+		cursor: pointer;
+	}
+	.AllWorkoutsButton:focus-visible,
+	.ActionButton:focus-visible,
+	.ActionItem:focus-visible {
+		outline: 2px solid $accentBlue;
+		outline-offset: 2px;
+	}
+
+	// 'New' menu: a small dropdown instead of floating circles
+	.HeaderActions {
+		top: 6.6rem;
+		right: 2rem;
+		height: auto;
+		align-items: stretch;
+		gap: 0;
+		padding: 0.6rem;
+		border-radius: 1rem;
+		border: 1px solid var(--cardBorder);
+		box-shadow: 0 0.8rem 2.4rem rgba(0, 0, 0, 0.3);
+	}
+	.ActionItem {
+		@include flex_row(flex-start, center);
+		gap: 1rem;
+		width: 100%;
+		max-width: none;
+		height: 3.6rem;
+		max-height: none;
+		padding: 0 1rem;
+		border: none;
+		border-radius: 0.6rem;
+		font-family: inherit;
+		font-size: 1.4rem;
+		cursor: pointer;
+
+		&:hover {
+			background-color: var(--cardBorder);
+		}
+		&_label {
+			position: static;
+			color: $text1;
+		}
+	}
+}
+
+// Calendar beside the selected day, below today's list
+@media only screen and (min-width: $bp-LARGE) and (max-width: 1023px) and (min-height: 500px) {
+	.WorkoutsPage_main_side {
+		grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+		grid-template-rows: auto 1fr;
+		grid-template-areas: "month day" "month streak";
+		align-items: start;
+	}
+}
+
+// Schedule beside today's list
+@media only screen and (min-width: 1024px) and (min-height: 500px) {
+	.WorkoutsPage_main {
+		grid-template-columns: minmax(0, 1fr) clamp(30rem, 32vw, 40rem);
+	}
+}
