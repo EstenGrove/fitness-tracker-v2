@@ -62,6 +62,7 @@ $btnMap: (
 );
 
 // MEDIA BREAKPOINTS //
+$bp-LARGE: 744px; // smallest iPad in portrait; see the 'large-screen' mixin
 $bp-SM: 850px; // TABLET
 $bp-MD: 1024px; // LAPTOP
 $bp-LG: 1280px; // DESKTOP

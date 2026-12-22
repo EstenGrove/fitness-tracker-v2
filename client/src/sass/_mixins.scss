@@ -1,6 +1,14 @@
 @use "@sass/variables" as *;
 @use "@sass/custom" as *;
 
+// Tablets & up. All large-screen styles go in here, so phones are never affected.
+// The min-height keeps phones in landscape (eg. 844x390) on the phone layout.
+@mixin large-screen {
+	@media only screen and (min-width: $bp-LARGE) and (min-height: 500px) {
+		@content;
+	}
+}
+
 @mixin scrollbar($color: var(--blueGrey400)) {
 	&::-webkit-scrollbar {
 		display: inline;

@@ -2,3 +2,21 @@
 	width: 100%;
 	height: auto;
 }
+
+@include large-screen {
+	.AppLayout {
+		--sideNavWidth: 24rem;
+		padding-left: var(--sideNavWidth);
+		transition: padding-left 0.18s ease;
+
+		&[data-nav-collapsed="true"] {
+			--sideNavWidth: 7.2rem;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.AppLayout {
+		transition: none !important;
+	}
+}
