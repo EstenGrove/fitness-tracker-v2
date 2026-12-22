@@ -373,3 +373,11 @@ $iconSize: 3.5rem;
 		z-index: 9999;
 	}
 }
+
+// No bottom nav to clear; centered on the content beside the sidebar
+@include large-screen {
+	.WorkoutIsland {
+		bottom: 3rem;
+		left: calc(50% + var(--sideNavWidth) / 2);
+	}
+}

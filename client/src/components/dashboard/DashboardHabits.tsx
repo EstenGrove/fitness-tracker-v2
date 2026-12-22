@@ -48,6 +48,26 @@ const Total = ({ loggedValue = 0, targetValue = 0, unit }: TotalProps) => {
 	);
 };
 
+type ProgressProps = {
+	loggedValue: number;
+	targetValue: number;
+	color: string;
+};
+
+// Only shown on large screens
+const ProgressBar = ({ loggedValue, targetValue, color }: ProgressProps) => {
+	const ratio = Number(loggedValue) / Number(targetValue) || 0;
+	const css = {
+		width: `${Math.min(ratio, 1) * 100}%`,
+		backgroundColor: color,
+	};
+	return (
+		<div className={styles.ProgressBar} aria-hidden="true">
+			<div className={styles.ProgressBar_fill} style={css}></div>
+		</div>
+	);
+};
+
 type HeaderProps = {
 	icon: string;
 	color: string;
@@ -168,6 +188,11 @@ const DashboardHabit = ({ habit, onAction, onAddLog }: DashboardHabitProps) => {
 			<div className={styles.DashboardHabit_bottom}>
 				<QuickLogButton onClick={onAddLog} />
 			</div>
+			<ProgressBar
+				loggedValue={logged}
+				targetValue={goal}
+				color={iconColor}
+			/>
 		</div>
 	);
 };

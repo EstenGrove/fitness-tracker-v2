@@ -1,0 +1,29 @@
+// Only rendered on large screens
+.WorkoutStreakCard {
+	@include flex_row(flex-start, center);
+	grid-area: streak;
+	gap: 1.4rem;
+	padding: 1.4rem;
+	border-radius: 1rem;
+	border: 1px solid var(--cardBorder);
+	background-color: var(--todayStyles);
+	text-decoration: none;
+
+	&:hover {
+		border-color: $accentBlue;
+	}
+	&:focus-visible {
+		outline: 2px solid $accentBlue;
+		outline-offset: 2px;
+	}
+
+	&_current {
+		font-size: 1.6rem;
+		font-weight: 600;
+		color: $text1;
+	}
+	&_longest {
+		font-size: 1.3rem;
+		color: $text3;
+	}
+}

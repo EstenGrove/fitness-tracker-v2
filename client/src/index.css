@@ -480,6 +480,15 @@ body {
 	/* --sendBtn: var(--bg-foreground); */
 }
 
+/* Tablets & up have a sidebar instead of the top & bottom navs (same query as the 'large-screen' mixin) */
+@media only screen and (min-width: 744px) and (min-height: 500px) {
+	:root[data-theme] {
+		--pageHeader: 12rem;
+		--topNav: 0rem;
+		--bottomNav: 0rem;
+	}
+}
+
 input {
 	font-family: var(--font-primary);
 }

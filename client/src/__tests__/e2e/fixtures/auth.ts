@@ -7,7 +7,8 @@ import {
 	wrapResponse,
 } from "./mockData";
 
-const API_BASE = "http://localhost:3002/api/v1";
+// Any host, since VITE_API_BASE can point elsewhere (eg. a LAN address in .env.local)
+const API_GLOB = "**/api/v1/**";
 
 // Returns the appropriate mock payload for a given API URL.
 // Add new cases here as you write tests for more features.
@@ -32,7 +33,7 @@ function getMockForUrl(url: string) {
 // Sets up API interception so all calls to the backend return mock data.
 // This lets tests run without the backend running and sidesteps Google OAuth.
 async function interceptApi(page: Page) {
-	await page.route(`${API_BASE}/**`, async (route) => {
+	await page.route(API_GLOB, async (route) => {
 		const url = route.request().url();
 		await route.fulfill({ json: getMockForUrl(url) });
 	});

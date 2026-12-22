@@ -5,9 +5,6 @@ import { useRef, useState } from "react";
 import { useOutsideClick } from "../../hooks/useOutsideClick";
 import { LocalStorage } from "../../utils/utils_storage";
 import { NavLink } from "react-router";
-import WeeklyRecap from "../weekly-recap/WeeklyRecap";
-import { subDays } from "date-fns";
-import { formatDate } from "../../utils/utils_dates";
 import { VERSION_INFO } from "../../utils/utils_version";
 
 const THEME_KEY = "APP_THEME";
@@ -36,6 +33,7 @@ const isActiveRoute = ({ isActive }: { isActive: boolean }) => {
 
 type Props = {
 	onLogout: () => void;
+	onOpenRecap: () => void;
 };
 
 const LogoutButton = ({ onLogout }: { onLogout: () => void }) => {
@@ -107,42 +105,11 @@ const SidePanel = ({ closePanel, onSelect }: SidePanelProps) => {
 	);
 };
 
-// REAL VERSION TO USE; UN-COMMENT WHEN DONE DEBUGGING
-// const getDateRange = (lastXDays: number = 7) => {
-// 	const today = new Date();
-// 	const baseDate = subDays(today, 1);
-// 	const start = subDays(baseDate, lastXDays);
-// 	const end = baseDate;
-
-// 	const startDate = formatDate(start, "db");
-// 	const endDate = formatDate(end, "db");
-// 	return {
-// 		startDate,
-// 		endDate,
-// 	};
-// };
-const getDateRange = () => {
-	const start = new Date("2025-11-16");
-	const end = new Date("2025-11-22");
-
-	const startDate = formatDate(start, "db");
-	const endDate = formatDate(end, "db");
-	return {
-		startDate,
-		endDate,
-	};
-};
-
-const TopNav = ({ onLogout }: Props) => {
-	const dateRange = getDateRange();
+const TopNav = ({ onLogout, onOpenRecap }: Props) => {
 	const [showSidePanel, setShowSidePanel] = useState<boolean>(false);
-	const [showWeeklyRecap, setShowWeeklyRecap] = useState<boolean>(false);
 
 	const openPanel = () => setShowSidePanel(true);
 	const closePanel = () => setShowSidePanel(false);
-
-	const openRecap = () => setShowWeeklyRecap(true);
-	const closeRecap = () => setShowWeeklyRecap(false);
 
 	const selectLink = () => {
 		closePanel();
@@ -158,7 +125,7 @@ const TopNav = ({ onLogout }: Props) => {
 				</li>
 				<li
 					className={styles.TopNav_list_item}
-					onClick={openRecap}
+					onClick={onOpenRecap}
 					data-recap="true"
 				>
 					<svg className={styles.TopNav_list_item_icon}>
@@ -177,10 +144,6 @@ const TopNav = ({ onLogout }: Props) => {
 
 			{showSidePanel && (
 				<SidePanel closePanel={closePanel} onSelect={selectLink} />
-			)}
-
-			{showWeeklyRecap && (
-				<WeeklyRecap onClose={closeRecap} dateRange={dateRange} />
 			)}
 		</nav>
 	);

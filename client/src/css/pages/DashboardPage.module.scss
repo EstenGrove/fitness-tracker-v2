@@ -50,3 +50,55 @@
 		margin: 0 auto;
 	}
 }
+
+@include large-screen {
+	.DashboardPage {
+		max-width: 128rem;
+		margin: 0 auto;
+
+		// Title & week picker share one row
+		&_header {
+			@include flex_row(space-between, center);
+			flex-wrap: wrap;
+			gap: 0 2rem;
+
+			& > :first-child {
+				flex: 1;
+				width: auto;
+				height: 9rem;
+			}
+			& > :last-child {
+				flex: none;
+				width: auto;
+			}
+			// The account lives in the sidebar
+			&_actions_user {
+				display: none;
+			}
+		}
+
+		&_body {
+			padding-top: 1rem;
+		}
+
+		// Side by side, or stacked when there isn't room (eg. tablet with the sidebar open)
+		&_details {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: flex-start;
+			gap: 0 1.6rem;
+
+			& > * {
+				flex: 1 1 28rem;
+				min-width: 0;
+			}
+		}
+	}
+}
+
+// DESKTOP: habits line up with the third activity card
+@media only screen and (min-width: $bp-LG) and (min-height: 500px) {
+	.DashboardPage_details_habits {
+		flex: 0 0 calc((100% - 3.2rem) / 3);
+	}
+}

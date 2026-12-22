@@ -37,3 +37,10 @@
 		fill: $accentBlue;
 	}
 }
+
+// Replaced by the sidebar (see SideNav.module.scss)
+@include large-screen {
+	.Navbar {
+		display: none;
+	}
+}

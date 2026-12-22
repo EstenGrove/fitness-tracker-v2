@@ -26,6 +26,8 @@ import {
 	applyTimeStrToDate,
 	formatDate,
 	formatDateTime,
+	formatTime,
+	isMidnight,
 	parseAnyTime,
 	toBackendFormat,
 } from "./utils_dates";
@@ -792,6 +794,24 @@ const prepareNewWalk = (values: {
 	};
 };
 
+// eg. "8:00 AM to 8:45 AM"
+const getWorkoutTimes = (workout: TodaysWorkout) => {
+	const { startTime, endTime } = workout;
+
+	// check for midnight
+	if (isMidnight(startTime) || isMidnight(endTime)) {
+		return "Any time";
+	}
+
+	if (!startTime || !endTime) return "";
+	const startP = parseAnyTime(startTime);
+	const endP = parseAnyTime(endTime);
+	const start = formatTime(startP, "long");
+	const end = formatTime(endP, "long");
+
+	return `${start} to ${end}`;
+};
+
 const getWorkoutsByStatus = (
 	status: WorkoutStatus,
 	workouts: TodaysWorkout[],
@@ -1401,6 +1421,7 @@ export {
 	prepareNewStrengthSets,
 	calculateStartAndEndTimes,
 	calculateWalkMetrics,
+	getWorkoutTimes,
 	getWorkoutsByStatus,
 	prepareEndedWorkout,
 	calculateDurationFromTimestamps,

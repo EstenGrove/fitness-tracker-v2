@@ -133,6 +133,21 @@ const Totals = ({
 	);
 };
 
+// Large screens show this instead of the counts
+const Progress = ({ done, total }: { done: number; total: number }) => {
+	const css = { width: `${total ? (done / total) * 100 : 0}%` };
+	return (
+		<div className={styles.Progress}>
+			<div className={styles.Progress_label}>
+				<span>{done}</span> of {total} done
+			</div>
+			<div className={styles.Progress_bar} aria-hidden="true">
+				<div className={styles.Progress_bar_fill} style={css}></div>
+			</div>
+		</div>
+	);
+};
+
 const getSkippedWorkouts = (workouts: ITodaysWorkout[]) => {
 	const skipped = getWorkoutsByStatus(EWorkoutStatus.SKIPPED, workouts);
 
@@ -174,6 +189,12 @@ const TodaysWorkouts = ({
 					</div>
 				)}
 			</div>
+			{!noWorkouts && !isLoading && (
+				<Progress
+					done={getDoneCount(workouts)}
+					total={getTotalCount(workouts)}
+				/>
+			)}
 			<div className={styles.TodaysWorkouts_main}>
 				{isLoading ? (
 					<Loader>

@@ -157,3 +157,10 @@
 		opacity: 1;
 	}
 }
+
+// Replaced by the sidebar (see SideNav.module.scss)
+@include large-screen {
+	.TopNav {
+		display: none;
+	}
+}

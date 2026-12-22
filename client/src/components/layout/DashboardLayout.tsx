@@ -2,6 +2,8 @@ import { Outlet, useLocation, useNavigate } from "react-router";
 import styles from "../../css/layout/DashboardLayout.module.scss";
 import Navbar from "./Navbar";
 import TopNav from "./TopNav";
+import SideNav from "./SideNav";
+import WeeklyRecap from "../weekly-recap/WeeklyRecap";
 import { useAppDispatch } from "../../store/store";
 import { logoutUser, refreshAuth } from "../../features/user/operations";
 import { useSelector } from "react-redux";
@@ -18,9 +20,37 @@ import {
 	pauseActiveWorkout,
 	resumeActiveWorkout,
 } from "../../utils/utils_workouts";
+import { useSideNav } from "../../hooks/useSideNav";
+import { formatDate } from "../../utils/utils_dates";
 import WorkoutIsland from "./WorkoutIsland";
 
 const ENABLE_WORKOUT_ISLAND = true;
+
+// REAL VERSION TO USE; UN-COMMENT WHEN DONE DEBUGGING
+// const getDateRange = (lastXDays: number = 7) => {
+// 	const today = new Date();
+// 	const baseDate = subDays(today, 1);
+// 	const start = subDays(baseDate, lastXDays);
+// 	const end = baseDate;
+
+// 	const startDate = formatDate(start, "db");
+// 	const endDate = formatDate(end, "db");
+// 	return {
+// 		startDate,
+// 		endDate,
+// 	};
+// };
+const getDateRange = () => {
+	const start = new Date("2025-11-16");
+	const end = new Date("2025-11-22");
+
+	const startDate = formatDate(start, "db");
+	const endDate = formatDate(end, "db");
+	return {
+		startDate,
+		endDate,
+	};
+};
 
 const AppLayout = () => {
 	const navigate = useNavigate();
@@ -29,9 +59,14 @@ const AppLayout = () => {
 	const currentUser = useSelector(selectCurrentUser);
 	const currentSession = useSelector(selectCurrentSession);
 	const { activeWorkout, resume } = useResumeActiveWorkout();
+	const sideNav = useSideNav();
+	const [showWeeklyRecap, setShowWeeklyRecap] = useState<boolean>(false);
 	const [wasDismissed, setWasDismissed] = useState(false);
 	const [showActiveWorkoutIndicator, setShowActiveWorkoutIndicator] =
 		useState<boolean>(!!activeWorkout || false);
+
+	const openRecap = () => setShowWeeklyRecap(true);
+	const closeRecap = () => setShowWeeklyRecap(false);
 
 	// Navigate to the active workout page
 	const onViewWorkout = () => {
@@ -118,9 +153,22 @@ const AppLayout = () => {
 	}, [activeWorkout, location.pathname, wasDismissed]);
 
 	return (
-		<div className={styles.AppLayout}>
-			<TopNav onLogout={handleLogout} />
+		<div
+			className={styles.AppLayout}
+			data-nav-collapsed={sideNav.isCollapsed}
+		>
+			{/* PHONES: TopNav & Navbar | TABLETS & UP: SideNav (toggled w/ CSS) */}
+			<TopNav onLogout={handleLogout} onOpenRecap={openRecap} />
 			<Navbar />
+			<SideNav
+				currentUser={currentUser}
+				isCollapsed={sideNav.isCollapsed}
+				closedSections={sideNav.closedSections}
+				onToggleCollapsed={sideNav.toggleCollapsed}
+				onToggleSection={sideNav.toggleSection}
+				onOpenRecap={openRecap}
+				onLogout={handleLogout}
+			/>
 			<Outlet />
 			{showActiveWorkoutIndicator && !wasDismissed && ENABLE_WORKOUT_ISLAND && (
 				<WorkoutIsland
@@ -130,6 +178,9 @@ const AppLayout = () => {
 					onDismiss={onDismissWorkout}
 					onViewWorkout={onViewWorkout}
 				/>
+			)}
+			{showWeeklyRecap && (
+				<WeeklyRecap onClose={closeRecap} dateRange={getDateRange()} />
 			)}
 		</div>
 	);

@@ -109,3 +109,50 @@
 		}
 	}
 }
+
+// Above phone width: a centered dialog.
+// Centered with 'inset' & 'margin', since swipe-to-close sets 'transform' inline.
+@media only screen and (min-width: 601px) {
+	.MultiStepModal {
+		inset: 0;
+		margin: auto;
+		display: flex;
+		flex-direction: column;
+		width: calc(100% - 4rem);
+		max-width: 64rem;
+		height: calc(100dvh - 4rem);
+		max-height: 72rem;
+		border-radius: 1.6rem;
+		overflow: hidden;
+
+		&_top {
+			flex: none;
+
+			&_close {
+				cursor: pointer;
+			}
+		}
+		// Only this part scrolls, so the buttons are always reachable
+		&_main {
+			flex: 1;
+			min-height: 0;
+		}
+		&_footer {
+			position: static;
+			flex: none;
+			border-top: 1px solid var(--cardBorder);
+			border-radius: 0;
+		}
+	}
+	.PrevButton,
+	.NextButton,
+	.SaveButton {
+		&:not(:disabled) {
+			cursor: pointer;
+		}
+		&:focus-visible {
+			outline: 2px solid $accentBlue;
+			outline-offset: 2px;
+		}
+	}
+}

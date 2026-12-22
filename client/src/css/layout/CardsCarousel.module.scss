@@ -42,3 +42,44 @@
 		}
 	}
 }
+
+// TABLETS & UP: a grid sized by the space available, since the sidebar can be open or closed.
+// Each card needs ~300px, because the bar charts have a fixed width.
+@include large-screen {
+	.CardsCarousel {
+		container-type: inline-size;
+
+		&_inner {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			align-items: stretch;
+			gap: 1.6rem;
+			padding: 0;
+			overflow: visible;
+
+			&_card {
+				min-width: 0;
+				align-items: stretch;
+			}
+		}
+	}
+
+	@container (min-width: 620px) {
+		.CardsCarousel_inner {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+
+			&_card:first-child {
+				grid-column: 1 / -1;
+			}
+		}
+	}
+	@container (min-width: 930px) {
+		.CardsCarousel_inner {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+
+			&_card:first-child {
+				grid-column: auto;
+			}
+		}
+	}
+}

@@ -4,12 +4,7 @@ import { useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { Activity } from "../../features/shared/types";
 import { getActivityStyles } from "../../utils/utils_activity";
-import {
-	formatDate,
-	formatTime,
-	isMidnight,
-	parseAnyTime,
-} from "../../utils/utils_dates";
+import { formatDate } from "../../utils/utils_dates";
 import { TodaysWorkout as ITodaysWorkout } from "../../features/workouts/types";
 import { useAppDispatch } from "../../store/store";
 import { setActiveWorkout } from "../../features/workouts/workoutsSlice";
@@ -20,6 +15,7 @@ import {
 	useSkipWorkoutMutation,
 } from "../../features/workouts/todaysWorkoutsApi";
 import {
+	getWorkoutTimes,
 	MarkAsDoneBody,
 	prepareMarkAsDoneBody,
 	SkipWorkoutBody,
@@ -89,23 +85,6 @@ const getBorderStyles = (workout: ITodaysWorkout) => {
 			return `${styles.TodaysWorkout} ${styles.notComplete}`;
 		}
 	}
-};
-
-const getWorkoutTimes = (workout: ITodaysWorkout) => {
-	const { startTime, endTime } = workout;
-
-	// check for midnight
-	if (isMidnight(startTime) || isMidnight(endTime)) {
-		return "Any time";
-	}
-
-	if (!startTime || !endTime) return "";
-	const startP = parseAnyTime(startTime);
-	const endP = parseAnyTime(endTime);
-	const start = formatTime(startP, "long");
-	const end = formatTime(endP, "long");
-
-	return `${start} to ${end}`;
 };
 
 type ModalType =

@@ -12,6 +12,7 @@ import { selectCurrentUser } from "../features/user/userSlice";
 import { formatDate, formatDateTime } from "../utils/utils_dates";
 import { useNavigate } from "react-router";
 import { useTodaysWorkouts } from "../hooks/useTodaysWorkouts";
+import { LARGE_SCREEN_QUERY, useMediaQuery } from "../hooks/useMediaQuery";
 import { useAllWorkouts } from "../hooks/useAllWorkouts";
 import { TodaysWorkout, Workout } from "../features/workouts/types";
 import { useTodaysUnscheduledWorkouts } from "../hooks/useTodaysUnscheduledWorkouts";
@@ -32,6 +33,8 @@ import SearchWorkouts from "../components/workouts/SearchWorkouts";
 import TodaysWorkouts from "../components/workouts/TodaysWorkouts";
 import StreaksStatusOverlay from "../components/streaks/StreaksStatusOverlay";
 import CompletedTodayWorkouts from "../components/workouts/CompletedTodayWorkouts";
+import WorkoutsSchedule from "../components/workouts/WorkoutsSchedule";
+import WorkoutStreakCard from "../components/workouts/WorkoutStreakCard";
 import ScheduledWorkoutsCalendar from "../components/calendars/ScheduledWorkoutsCalendar";
 
 type ActionBtnProps = {
@@ -119,6 +122,21 @@ const ActionButton = ({ onClick }: { onClick: () => void }) => {
 		</button>
 	);
 };
+// Only shown on large screens; phones use the circle buttons
+const AllWorkoutsButton = ({ onClick }: ActionBtnProps) => {
+	return (
+		<button
+			type="button"
+			onClick={onClick}
+			className={styles.AllWorkoutsButton}
+		>
+			<svg className={styles.AllWorkoutsButton_icon} aria-hidden="true">
+				<use xlinkHref={`${sprite2}#icon-search`}></use>
+			</svg>
+			<span>All workouts</span>
+		</button>
+	);
+};
 const HeaderActions = ({ selectAction, onClose }: HeaderActionProps) => {
 	const headerRef = useRef<HTMLDivElement>(null);
 	useOutsideClick(headerRef, onClose);
@@ -153,6 +171,7 @@ const WorkoutsPage = () => {
 	const dispatch = useAppDispatch();
 	const targetDate = formatDate(new Date(), "db");
 	const currentUser = useSelector(selectCurrentUser);
+	const isLargeScreen = useMediaQuery(LARGE_SCREEN_QUERY);
 	const { data: workoutsList } = useAllWorkouts();
 	const { data, isLoading } = useTodaysWorkouts(targetDate);
 	const { data: completedToday, isLoading: loadingOthers } =
@@ -252,7 +271,10 @@ const WorkoutsPage = () => {
 		<div className={styles.WorkoutsPage}>
 			<div className={styles.WorkoutsPage_header}>
 				<PageHeader title="Workouts" styles={{ padding: "2rem 2.5rem" }}>
-					<ActionButton onClick={openQuickActions} />
+					<div className={styles.WorkoutsPage_header_buttons}>
+						<AllWorkoutsButton onClick={() => selectPanelAction("Search")} />
+						<ActionButton onClick={openQuickActions} />
+					</div>
 
 					{showQuickActions && (
 						<HeaderActions
@@ -276,7 +298,7 @@ const WorkoutsPage = () => {
 					/>
 
 					{/* Shows other workouts completed today */}
-					{hasUnscheduled && showAllWorkouts && (
+					{hasUnscheduled && (showAllWorkouts || isLargeScreen) && (
 						<CompletedTodayWorkouts
 							title="Unscheduled"
 							workouts={completedToday}
@@ -284,6 +306,12 @@ const WorkoutsPage = () => {
 						/>
 					)}
 				</div>
+				{isLargeScreen && (
+					<aside className={styles.WorkoutsPage_main_side}>
+						<WorkoutsSchedule />
+						<WorkoutStreakCard date={targetDate} />
+					</aside>
+				)}
 			</div>
 
 			{/* PANEL ACTION BUTTONS */}

@@ -26,6 +26,7 @@ import MinutesSelector from "../shared/MinutesSelector";
 import EditStrengthSets from "../form/EditStrengthSets";
 import EditWorkoutSets from "../form/EditWorkoutSets";
 import EditWalkInfo from "../form/EditWalkInfo";
+import LogWorkoutSummary from "./LogWorkoutSummary";
 
 type Props = {
 	allWorkouts: Workout[];
@@ -313,20 +314,27 @@ const SelectWorkoutStep = ({
 	);
 };
 
-const ConfirmLogStep = ({ values }: StepProps) => {
-	const type = values.activityType;
+type ConfirmLogProps = {
+	userID: string;
+	values: LogWorkoutValues;
+	workouts: Workout[];
+};
+
+const ConfirmLogStep = ({ userID, values, workouts }: ConfirmLogProps) => {
+	const workout = workouts.find(
+		({ workoutID, activityType }) =>
+			workoutID === values.workoutID && activityType === values.activityType,
+	);
 	return (
 		<div className={styles.ConfirmLogStep}>
 			<StepHeader title="Confirm Workout Details" />
-			<div className={styles.ConfirmLogStep_main}>
-				<div className={styles.ConfirmLogStep_main_main}>Activity: {type}</div>
-			</div>
+			<LogWorkoutSummary userID={userID} values={values} workout={workout} />
 		</div>
 	);
 };
 
 const LogWorkout = ({
-	allWorkouts,
+	allWorkouts = [], // empty until they load
 	currentUser,
 	onClose,
 	onConfirm,
@@ -424,9 +432,9 @@ const LogWorkout = ({
 			title: "Confirm Workout",
 			content: (
 				<ConfirmLogStep
+					userID={currentUser?.userID}
 					values={values}
-					onChange={onChange}
-					onSelect={onSelect}
+					workouts={allWorkouts}
 				/>
 			),
 			prev: 3,

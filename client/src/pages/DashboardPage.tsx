@@ -6,6 +6,7 @@ import { DashboardSummary } from "../features/dashboard/types";
 import { useDashboardSummary } from "../hooks/useDashboardSummary";
 import { selectCurrentUser } from "../features/user/userSlice";
 import { useWeekHeader } from "../hooks/useWeekHeader";
+import { LARGE_SCREEN_QUERY, useMediaQuery } from "../hooks/useMediaQuery";
 import { useAITrendsNotice } from "../hooks/useAITrendsNotice";
 import PageContainer from "../components/layout/PageContainer";
 import PageHeader from "../components/layout/PageHeader";
@@ -17,7 +18,10 @@ import CardsCarousel from "../components/layout/CardsCarousel";
 import CardsSection from "../components/layout/CardsSection";
 import StepsSummary from "../components/summary/StepsSummary";
 import Loader from "../components/layout/Loader";
-import RecentHistoryTabs from "../components/dashboard/RecentHistoryTabs";
+import RecentHistoryTabs, {
+	RecentHabitsSection,
+	RecentWorkoutsSection,
+} from "../components/dashboard/RecentHistoryTabs";
 import DashboardHabits from "../components/dashboard/DashboardHabits";
 import ModalLG from "../components/shared/ModalLG";
 import AITrendsNotice from "../components/ai-trends-notice/AITrendsNotice";
@@ -58,6 +62,7 @@ const DashboardPage = () => {
 	const header = useWeekHeader(baseDate.toString());
 	const currentUser = useSelector(selectCurrentUser);
 
+	const isLargeScreen = useMediaQuery(LARGE_SCREEN_QUERY);
 	const trendsNotice = useAITrendsNotice();
 	const { data, isLoading } = useDashboardSummary(header.selectedDate);
 	const summary: DashboardSummary = data;
@@ -81,7 +86,9 @@ const DashboardPage = () => {
 									onClick={trendsNotice?.openNotice}
 								/>
 							)}
-							<UserBadge currentUser={currentUser} size="SM" />
+							<div className={styles.DashboardPage_header_actions_user}>
+								<UserBadge currentUser={currentUser} size="SM" />
+							</div>
 						</div>
 					</PageHeader>
 					<WeeklyHeader
@@ -102,17 +109,32 @@ const DashboardPage = () => {
 							</CardsSection>
 							{/* HABITS PROGRESS */}
 							<Spacer margin="1rem 0" />
-							<CardsSection title={habitInfo.title} to={habitInfo.path}>
-								<DashboardHabits
-									habits={summary.habitProgress?.todaysSummaries}
-								/>
-							</CardsSection>
+							<div className={styles.DashboardPage_details}>
+								{isLargeScreen && (
+									<RecentWorkoutsSection
+										recentWorkouts={summary.recentWorkouts}
+									/>
+								)}
+								<div className={styles.DashboardPage_details_habits}>
+									<CardsSection title={habitInfo.title} to={habitInfo.path}>
+										<DashboardHabits
+											habits={summary.habitProgress?.todaysSummaries}
+										/>
+									</CardsSection>
 
-							{/* LOGS (WORKOUT & HABITS) */}
-							<RecentHistoryTabs
-								recentWorkouts={summary.recentWorkouts}
-								recentHabitLogs={summary.habitProgress?.todaysLogs}
-							/>
+									{/* LOGS (WORKOUT & HABITS) */}
+									{isLargeScreen ? (
+										<RecentHabitsSection
+											recentHabitLogs={summary.habitProgress?.todaysLogs}
+										/>
+									) : (
+										<RecentHistoryTabs
+											recentWorkouts={summary.recentWorkouts}
+											recentHabitLogs={summary.habitProgress?.todaysLogs}
+										/>
+									)}
+								</div>
+							</div>
 						</>
 					) : (
 						<Loader>

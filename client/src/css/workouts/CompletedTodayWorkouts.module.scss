@@ -116,3 +116,20 @@
 		margin-left: 2px;
 	}
 }
+
+@include large-screen {
+	.CompletedTodayWorkouts {
+		padding: 2.4rem 0 0 0;
+
+		&_heading_title {
+			font-size: 1.8rem;
+		}
+		&_main {
+			padding: 1rem 0 0 0;
+			gap: 0.8rem 0;
+		}
+	}
+	.Counts {
+		display: none;
+	}
+}
